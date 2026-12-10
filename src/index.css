@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brick-50: #FFF4F0;
+  --color-brick-100: #FDE5DC;
+  --color-brick-200: #FBC8B6;
+  --color-brick-500: #E26B47;
+  --color-brick-600: #D95D39;
+  --color-brick-700: #BD4827;
+  --color-canvas: #F8F7F4;
+  --color-ink: #1E293B;
+  --color-sage-600: #0F766E;
+  --color-sage-50: #F0FDFA;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F7F4;
+    color: #1E293B;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
