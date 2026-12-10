@@ -12,7 +12,7 @@ import {
   Plus,
   Printer,
   RotateCcw,
-  Sparkles,
+  FileEdit,
   Trash2,
   UserPlus,
 } from 'lucide-react';
@@ -26,7 +26,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ModalDialog, PageHeader, StatusBadge } from '../components/UiPrimitives';
+import { ModalDialog, PageHeader, StatusBadge, UnderlineTabs } from '../components/UiPrimitives';
 import { useUpbrikStore } from '../store/useUpbrikStore';
 import { translate } from '../domain/i18n';
 import { calculateWeightedGoalProgress, validateGoalWeights } from '../domain/goalsEngine';
@@ -219,42 +219,32 @@ export function PerformancePage() {
   return (
     <div>
       <PageHeader
+        eyebrow="Performance & Calibration"
         title={`${t('nav.performance')}與${t('term.calibration')}`}
-        description="結合積木式表單建置器、OKR/KPI 權重檢核、跨單位 PM 矩陣評核，以及 HR 評核季必備救火工具箱。"
+        description="模組化評核表單建置、OKR/KPI 權重檢核、跨單位 PM 矩陣評核，以及 HR 評核季維運管理。"
         actions={
           <button
             type="button"
             onClick={exportPerformanceCsv}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#DCD9D0] hover:bg-slate-50 text-slate-700 text-xs font-bold transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#DCD7CE] hover:bg-[#EFECE6]/70 text-[#18181B] text-xs font-semibold transition"
           >
-            <FileDown className="w-3.5 h-3.5 text-[#0F766E]" />
+            <FileDown className="w-3.5 h-3.5 text-[#16695C]" />
             <span>匯出評核進度 CSV</span>
           </button>
         }
       />
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-[#E7E5E0] pb-3">
-        {[
-          { id: 'reviews', label: '評核進度與 HR 救火控制台' },
-          { id: 'builder', label: '績木表單建置器（Form Builder）' },
-          { id: 'goals', label: 'OKR / KPI 目標與權重檢核' },
+      {/* Architectural Underline Tabs */}
+      <UnderlineTabs
+        tabs={[
+          { id: 'reviews', label: '評核進度與 HR 維運台', count: reviewAssignments.length },
+          { id: 'builder', label: '績木表單建置器', count: reviewTemplates.length },
+          { id: 'goals', label: 'OKR / KPI 目標與權重', count: ownerGoals.length },
           { id: 'calibration', label: `${t('term.calibration')}（Bell Curve）` },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id as PerfTab)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-              activeTab === tab.id
-                ? 'bg-[#1E293B] text-white shadow-xs'
-                : 'bg-white text-slate-600 border border-[#E7E5E0] hover:bg-slate-50'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+        ]}
+        active={activeTab}
+        onChange={setActiveTab}
+      />
 
       {/* TAB 1: REVIEWS + HR RESCUE CONSOLE */}
       {activeTab === 'reviews' && (
@@ -811,10 +801,10 @@ export function PerformancePage() {
                         const list = AI_COMMENT_TEMPLATES[bucket];
                         setEvalComment(list[Math.floor(Math.random() * list.length)]);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF4F0] text-[#BD4827] text-xs font-bold hover:bg-[#FDE5DC]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FDF3EF] text-[#AE3D1E] text-xs font-semibold hover:bg-[#FBE3DA]"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>AI 評語助理建議</span>
+                      <FileEdit className="w-3.5 h-3.5" />
+                      <span>帶入參考評語範例</span>
                     </button>
                   </div>
                   <div className="flex items-center gap-3">

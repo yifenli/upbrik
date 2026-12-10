@@ -1069,7 +1069,7 @@ export const INITIAL_NOTIFICATION_CHANNELS: NotificationChannelConfig[] = [
     label: 'Microsoft Teams Adaptive Card 簽核通知',
     enabled: true,
     webhookHint: 'https://woodsen.webhook.office.com/workflows/upbrik-alerts',
-    templatePreview: '📌 [待簽核] {{requester}} 提交外訓申請「{{courseTitle}}」，預估費用 {{cost}}，可直接於卡片點選核准或退回。',
+    templatePreview: '[待簽核] {{requester}} 提交外訓申請「{{courseTitle}}」，預估費用 {{cost}}，可直接於卡片點選核准或退回。',
     lastSentCount: 89,
   },
   {

@@ -6,7 +6,7 @@ import {
   Plus,
   RotateCcw,
   Shield,
-  Sparkles,
+  SlidersHorizontal,
   Users,
 } from 'lucide-react';
 import { ModalDialog, PageHeader, StatusBadge } from '../components/UiPrimitives';
@@ -103,8 +103,9 @@ export function OrgLocalizationPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`${t('nav.org')}（多維 OU × 租戶術語引擎）`}
-        description="將實體法人／部門／職位／職等／據點五維解耦，並內建原生亞洲多語與租戶自訂術語即時熱更新。"
+        eyebrow="Organization & Localization"
+        title={t('nav.org')}
+        description="將法人、部門、職位、職等與據點五維解耦，並支援多語系與企業專屬術語即時客製。"
         actions={
           <>
             <button
@@ -113,7 +114,7 @@ export function OrgLocalizationPage() {
                 setOuForm({ type: selectedOuType, code: '', name: '', parentId: '' });
                 setOuModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#DCD9D0] hover:bg-slate-50 text-slate-700 text-xs font-bold"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#DCD7CE] hover:bg-[#EFECE6]/70 text-[#18181B] text-xs font-semibold"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>新增組織單位</span>
@@ -121,28 +122,28 @@ export function OrgLocalizationPage() {
             <button
               type="button"
               onClick={() => setUserModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#BD4827] text-white text-xs font-bold shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C84B28] hover:bg-[#AE3D1E] text-white text-xs font-semibold"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>新增員工（即時觸發新人規則）</span>
+              <span>新增員工</span>
             </button>
           </>
         }
       />
 
-      {/* DIFFERENTIATOR PANEL: TENANT CUSTOM GLOSSARY + NATIVE ASIAN i18n */}
-      <div className="bg-white rounded-2xl border border-[#E7E5E0] p-6">
+      {/* TENANT CUSTOM GLOSSARY + NATIVE ASIAN i18n */}
+      <div className="bg-white rounded-xl border border-[#E4E0D8] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#EFECE6]">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D95D39]">
-              <Sparkles className="w-4 h-4" />
-              <span>核心差異化：原生亞洲多語 × 租戶自訂術語（Tenant Glossary）</span>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C84B28]">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>企業自訂術語表（Tenant Glossary）</span>
             </div>
-            <h2 className="text-base font-extrabold text-slate-900 mt-1">
-              輸入企業專屬名詞，左側導覽列與全站介面立即同步生效
+            <h2 className="text-base font-bold text-[#18181B] mt-1">
+              調整企業內部慣用名詞，全站導覽與表單即時生效
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              徹底解決 Cornerstone 港陸台詞彙混雜（如「表現」「批核」「電郵」）與專有名詞誤譯（如將 LTI 譯為長期獎勵計劃）的企業痛點。
+            <p className="text-xs text-[#57534E] mt-0.5">
+              保留原生台、日、中、英標準詞庫，並可配合公司文化自由覆寫「績效評估」「直屬主管」等稱謂。
             </p>
           </div>
           <div className="flex items-center gap-2">

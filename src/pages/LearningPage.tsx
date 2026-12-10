@@ -11,10 +11,10 @@ import {
   Plus,
   QrCode,
   Receipt,
-  Sparkles,
+  Play,
   Zap,
 } from 'lucide-react';
-import { ModalDialog, PageHeader, StatusBadge } from '../components/UiPrimitives';
+import { ModalDialog, PageHeader, StatusBadge, UnderlineTabs } from '../components/UiPrimitives';
 import { useUpbrikStore } from '../store/useUpbrikStore';
 import { LOCALE_LABELS, translate } from '../domain/i18n';
 import { evaluateDynamicAssignmentRule } from '../domain/assignmentEngine';
@@ -238,23 +238,24 @@ export function LearningPage() {
   return (
     <div>
       <PageHeader
-        title={`${t('nav.learning')}（LMS × ILT × 合規追蹤）`}
-        description="整合動態自動派訓、UI 與課程內容語系分離、實體課 QR 現場簽到與 Kirkpatrick L1/L2 互動測驗。"
+        eyebrow="Learning & ILT"
+        title={t('nav.learning')}
+        description="整合動態派訓規則、獨立課程語系篩選、實體課 QR 現場簽到、外訓補助簽核與 L1/L2 測驗。"
         actions={
           <>
             <button
               type="button"
               onClick={() => setExtModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#DCD9D0] hover:bg-slate-50 text-slate-700 text-xs font-bold transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#DCD7CE] hover:bg-[#EFECE6]/70 text-[#18181B] text-xs font-semibold transition"
             >
-              <Receipt className="w-3.5 h-3.5 text-amber-600" />
+              <Receipt className="w-3.5 h-3.5 text-amber-700" />
               <span>申請外訓補助</span>
             </button>
             {currentRole !== 'employee' && (
               <button
                 type="button"
                 onClick={() => setCourseModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#BD4827] text-white text-xs font-bold shadow-xs transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C84B28] hover:bg-[#AE3D1E] text-white text-xs font-semibold transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>上架新課程</span>
@@ -264,32 +265,8 @@ export function LearningPage() {
         }
       />
 
-      {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-[#E7E5E0] pb-3">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
-              activeTab === tab.id
-                ? 'bg-[#1E293B] text-white shadow-xs'
-                : 'bg-white text-slate-600 border border-[#E7E5E0] hover:bg-slate-50'
-            }`}
-          >
-            <span>{tab.label}</span>
-            {typeof tab.count === 'number' && (
-              <span
-                className={`px-1.5 py-0.5 rounded-md text-[10px] tabular-nums ${
-                  activeTab === tab.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                }`}
-              >
-                {tab.count}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
+      {/* Architectural Underline Tabs */}
+      <UnderlineTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
 
       {/* TAB 1: LEARNER HOME */}
       {activeTab === 'learner' && (
@@ -558,9 +535,9 @@ export function LearningPage() {
                     <button
                       type="button"
                       onClick={() => runAssignmentRuleNow(rule.id)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-bold transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16695C] hover:bg-teal-800 text-white text-xs font-semibold transition"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <Play className="w-3.5 h-3.5" />
                       <span>立即執行派訓</span>
                     </button>
                   </div>

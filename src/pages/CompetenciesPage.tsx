@@ -17,7 +17,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import { PageHeader, StatusBadge } from '../components/UiPrimitives';
+import { PageHeader, StatusBadge, UnderlineTabs } from '../components/UiPrimitives';
 import { useUpbrikStore } from '../store/useUpbrikStore';
 import { analyzeCompetencyGaps } from '../domain/competencyEngine';
 import { translate } from '../domain/i18n';
@@ -69,30 +69,18 @@ export function CompetenciesPage() {
   return (
     <div>
       <PageHeader
-        title={`${t('nav.competencies')}（Skill Gap × IDP × 團隊矩陣）`}
-        description="將職位職能要求與員工現況比對，落差項目一鍵轉化為個人發展計畫（IDP）並自動派訓對應課程。"
-        actions={
-          <div className="inline-flex bg-white border border-[#E7E5E0] p-1 rounded-xl">
-            <button
-              type="button"
-              onClick={() => setViewMode('gap')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                viewMode === 'gap' ? 'bg-[#1E293B] text-white' : 'text-slate-600'
-              }`}
-            >
-              個人職能落差與 IDP
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('matrix')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                viewMode === 'matrix' ? 'bg-[#1E293B] text-white' : 'text-slate-600'
-              }`}
-            >
-              團隊技能矩陣（People Matrix）
-            </button>
-          </div>
-        }
+        eyebrow="Skills & Development"
+        title={t('nav.competencies')}
+        description="比對職位職能要求與員工現況，將落差項目轉化為個人發展計畫（IDP）並自動派發對應課程。"
+      />
+
+      <UnderlineTabs
+        tabs={[
+          { id: 'gap', label: '個人職能落差與 IDP' },
+          { id: 'matrix', label: '團隊技能矩陣（People Matrix）' },
+        ]}
+        active={viewMode}
+        onChange={setViewMode}
       />
 
       {viewMode === 'gap' ? (
@@ -208,10 +196,10 @@ export function CompetenciesPage() {
                             : `安排主管 1-on-1 教練輔導與實務演練`,
                         })
                       }
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D95D39] hover:bg-[#BD4827] text-white text-xs font-bold transition"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C84B28] hover:bg-[#AE3D1E] text-white text-xs font-semibold transition"
                     >
                       <PlusCircle className="w-3.5 h-3.5" />
-                      <span>一鍵轉入 IDP 並派課</span>
+                      <span>加入 IDP 並派課</span>
                     </button>
                   )}
                 </div>

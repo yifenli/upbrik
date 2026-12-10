@@ -56,13 +56,14 @@ export function AnalyticsIntegrationsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`${t('nav.analytics')}（TTQS 合規 × 催辦通道 × Open API）`}
-        description="提供稽核級訓時與 Kirkpatrick 報表匯出，以及亞洲企業必備的 LINE / Teams 通知推播與雲端整合端點。"
+        eyebrow="Compliance & Integrations"
+        title={t('nav.analytics')}
+        description="提供 TTQS 法定訓時稽核報表匯出、LINE / Microsoft Teams 推播通道管理與 Open API 整合設定。"
         actions={
           <button
             type="button"
             onClick={exportTtqsCsv}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#16695C] hover:bg-teal-800 text-white text-xs font-semibold transition"
           >
             <FileDown className="w-3.5 h-3.5" />
             <span>匯出 TTQS 法定訓時報表 CSV</span>
@@ -193,7 +194,7 @@ export function AnalyticsIntegrationsPage() {
       </div>
 
       {/* ENTERPRISE OPEN API & MULTI-TENANT DB READINESS */}
-      <div className="bg-[#1E293B] text-white rounded-2xl p-6 grid md:grid-cols-2 gap-6">
+      <div className="bg-[#18181B] text-stone-100 rounded-xl p-6 grid md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-400">
             <Code2 className="w-4 h-4" />
