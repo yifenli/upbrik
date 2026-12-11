@@ -653,8 +653,8 @@ export function PerformancePage() {
                     wrapperStyle={{ fontSize: 12 }}
                     formatter={(value) => <span className="text-slate-600 font-medium">{value}</span>}
                   />
-                  <Bar dataKey="actualPct" name="實際佔比 %" fill="#D95D39" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="targetPct" name="建議常態 %" fill="#CBD5E1" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="actualPct" name="實際佔比 %" fill="#C84B28" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="targetPct" name="建議常態 %" fill="#DCD7CE" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -135,16 +135,18 @@ export function CompetenciesPage() {
                     <Radar
                       name="職位要求"
                       dataKey="職位要求"
-                      stroke="#1E293B"
+                      stroke="#18181B"
                       fill="#94A3B8"
-                      fillOpacity={0.2}
+                      fillOpacity={0.18}
+                      isAnimationActive={false}
                     />
                     <Radar
                       name="目前等級"
                       dataKey="目前等級"
-                      stroke="#D95D39"
-                      fill="#D95D39"
-                      fillOpacity={0.4}
+                      stroke="#C84B28"
+                      fill="#C84B28"
+                      fillOpacity={0.38}
+                      isAnimationActive={false}
                     />
                   </RadarChart>
                 </ResponsiveContainer>

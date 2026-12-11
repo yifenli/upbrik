@@ -164,8 +164,8 @@ export function DashboardPage() {
                   wrapperStyle={{ fontSize: 12 }}
                   formatter={(value) => <span className="text-[#57534E] font-medium">{value}</span>}
                 />
-                <Bar dataKey="平均完訓時數" fill="#16695C" radius={[4, 4, 0, 0]} maxBarSize={32} />
-                <Bar dataKey="法定目標" fill="#DCD7CE" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                <Bar dataKey="平均完訓時數" fill="#16695C" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
+                <Bar dataKey="法定目標" fill="#DCD7CE" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -199,8 +199,8 @@ export function DashboardPage() {
                   wrapperStyle={{ fontSize: 12 }}
                   formatter={(value) => <span className="text-[#57534E] font-medium">{value}</span>}
                 />
-                <Bar dataKey="actualPct" name="目前實際佔比 %" fill="#C84B28" radius={[4, 4, 0, 0]} maxBarSize={32} />
-                <Bar dataKey="targetPct" name="目標常態配比 %" fill="#DCD7CE" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                <Bar dataKey="actualPct" name="目前實際佔比 %" fill="#C84B28" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
+                <Bar dataKey="targetPct" name="目標常態配比 %" fill="#DCD7CE" radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>

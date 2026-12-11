@@ -78,7 +78,7 @@ export function StatusBadge({
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${textColor}`}>
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}`} />
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1">{children}</span>
     </span>
   );
 }
